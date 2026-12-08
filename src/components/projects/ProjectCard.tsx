@@ -2,117 +2,165 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Project } from "@/types";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { useLanguageTheme } from "@/context/LanguageThemeContext";
-import Folder from "@/components/ui/Folder";
 
 interface ProjectCardProps {
   project: Project;
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const { theme } = useLanguageTheme();
+  const { lang } = useLanguageTheme();
+
+  // Clean domain or display tag for the top right
+  const getDisplayDomain = () => {
+    if (project.projectUrl && project.projectUrl !== "#") {
+      try {
+        const url = new URL(project.projectUrl);
+        return url.hostname.replace("www.", "").toUpperCase();
+      } catch {
+        return project.slug.toUpperCase();
+      }
+    }
+    return project.slug.toUpperCase();
+  };
+
+  // Metric or highlight badge for bottom left
+  const getHighlightBadge = () => {
+    if (project.slug === "rapiwash") return "WhatsApp Order Flow";
+    if (project.slug === "pilihan-timur") return "ID / EN Bilingual NTT";
+    if (project.caseStudy?.results) {
+      if (project.slug === "saya-hadir") return "Validasi GPS Real-time";
+      if (project.slug === "portofolio-project") return "Core Web Vitals 98+";
+      if (project.slug === "bun-and-bite-semarang") return "+40% Order WhatsApp";
+      if (project.slug === "kemewahan-interior-vorin") return "Editorial Luxury Studio";
+      if (project.slug === "hero-kopi-seduh-dramatis") return "CSS 3D 60 FPS Engine";
+    }
+    return project.role || "Featured Project";
+  };
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/30 transition-all duration-300 flex flex-col justify-between group bg-white/70 dark:bg-[#111116]/60 backdrop-blur-sm shadow-sm hover:shadow-md">
-      <div>
-        {/* Interactive 3D Folder Storage Stage */}
-        <div className="relative w-full h-[220px] sm:h-[230px] flex items-center justify-center bg-slate-100/80 dark:bg-[#0c0d12]/95 border-b border-slate-200/80 dark:border-white/5 select-none overflow-hidden">
-          {/* Subtle workspace dot pattern */}
-          <div
-            className="absolute inset-0 opacity-[0.04] dark:opacity-[0.06] pointer-events-none"
-            style={{
-              backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-              backgroundSize: "16px 16px",
-            }}
-          />
-
-          {/* Top Category and Year Badges (Monochromatic, No Blue) */}
-          <div className="absolute top-3 left-3 z-30 flex items-center gap-1.5 pointer-events-none">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-slate-900/80 dark:bg-black/70 backdrop-blur-md text-white border border-white/10">
-              {project.category}
+    <div className="group relative rounded-3xl overflow-hidden flex flex-col md:flex-row transition-all duration-300 bg-white/90 dark:bg-[#0c1220]/95 backdrop-blur-md border border-blue-900/15 dark:border-white/10 hover:border-blue-900/30 dark:hover:border-white/25 shadow-xl hover:shadow-2xl hover:-translate-y-0.5">
+      {/* Left: Mac OS Browser Frame Preview (Landscape) */}
+      <Link
+        href={`/work/${project.slug}`}
+        className="relative md:w-[46%] lg:w-[44%] shrink-0 p-3.5 sm:p-4 flex items-center justify-center bg-gradient-to-br from-sky-400/15 via-blue-500/10 to-indigo-500/15 dark:from-sky-400/10 dark:to-indigo-500/10 transition-transform duration-300"
+        aria-label={`Lihat studi kasus ${project.title}`}
+      >
+        {/* Mac OS Window Container */}
+        <div className="w-full rounded-xl overflow-hidden shadow-xl border border-blue-900/15 dark:border-white/15 bg-slate-900/90 flex flex-col group-hover:scale-[1.01] transition-transform duration-300">
+          {/* Window Header Bar (Traffic Lights) */}
+          <div className="w-full bg-[#f4ede4] dark:bg-[#1e2330] px-3 py-2 flex items-center justify-between border-b border-black/5 dark:border-white/10 select-none">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] inline-block shadow-sm" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block shadow-sm" />
+            </div>
+            <span className="text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 opacity-75 truncate max-w-[180px]">
+              {getDisplayDomain().toLowerCase()}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-900/80 dark:bg-black/70 backdrop-blur-md text-slate-300 border border-white/10">
-              {project.year}
-            </span>
+            <div className="w-8" />
           </div>
 
-          {/* 3D Folder from React Bits */}
-          <div className="pt-2">
-            <Folder
-              label={project.category}
-              color={theme === "light" ? "#334155" : "#18181b"}
-              paperColor="#ffffff"
-              variant={theme === "light" ? "solid" : "glass"}
-              theme={theme === "light" ? "light" : "dark"}
-              mode="flap"
-              layout="spread"
-              size={0.82}
-              items={[
-                {
-                  image: project.image,
-                  title: project.title,
-                  alt: `Pratinjau visual ${project.title}`,
-                },
-                {
-                  title: project.title,
-                  description: project.summary,
-                },
-                {
-                  title: `${project.role} (${project.year})`,
-                  description: project.technologies.slice(0, 4).join(" • "),
-                },
-              ]}
+          {/* Screenshot Thumbnail */}
+          <div className="relative w-full aspect-[16/10] bg-slate-950 overflow-hidden">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              unoptimized
             />
           </div>
         </div>
+      </Link>
 
-        {/* Content: Title, Description & Tech Stack */}
-        <div className="p-5 sm:p-6 space-y-3">
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
-            {project.title}
-          </h3>
-          <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+      {/* Right: Project Details & Actions (Landscape) */}
+      <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 lg:p-7">
+        <div>
+          {/* Category, Year & Domain Tag */}
+          <div className="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-blue-900/60 dark:text-slate-400 mb-2">
+            <span>
+              {project.category} • {project.year}
+            </span>
+            <span className="text-blue-900/50 dark:text-slate-500 truncate font-semibold">
+              {getDisplayDomain()}
+            </span>
+          </div>
+
+          {/* Project Title with External Arrow */}
+          <div className="flex items-start justify-between gap-3 mb-1.5">
+            <Link
+              href={`/work/${project.slug}`}
+              className="text-xl sm:text-2xl font-black tracking-tight text-blue-950 dark:text-white hover:text-blue-700 dark:hover:text-indigo-300 transition-colors"
+            >
+              {project.title}
+            </Link>
+            {project.projectUrl && project.projectUrl !== "#" ? (
+              <a
+                href={project.projectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Kunjungi website live ${project.title}`}
+                className="p-1.5 rounded-full text-blue-900/60 dark:text-slate-400 hover:text-blue-950 dark:hover:text-white hover:bg-blue-950/5 dark:hover:bg-white/10 transition-colors shrink-0"
+              >
+                <ArrowUpRight className="w-5 h-5" />
+              </a>
+            ) : (
+              <Link
+                href={`/work/${project.slug}`}
+                className="p-1.5 rounded-full text-blue-900/60 dark:text-slate-400 hover:text-blue-950 dark:hover:text-white hover:bg-blue-950/5 dark:hover:bg-white/10 transition-colors shrink-0"
+              >
+                <ArrowUpRight className="w-5 h-5" />
+              </Link>
+            )}
+          </div>
+
+          {/* Role Tag */}
+          <p className="text-xs font-mono font-medium text-blue-800/70 dark:text-slate-400 mb-3">
+            {project.role || project.category}
+          </p>
+
+          {/* Summary Description */}
+          <p className="text-xs sm:text-sm text-blue-950/80 dark:text-slate-300/90 leading-relaxed line-clamp-3 mb-4">
             {project.summary}
           </p>
 
-          {/* Tech Badges */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {project.technologies.slice(0, 4).map((tech) => (
+          {/* Tech Stack Pills */}
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {project.technologies.slice(0, 5).map((tech) => (
               <span
                 key={tech}
-                className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/5"
+                className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-blue-950/[0.05] dark:bg-white/[0.06] border border-blue-900/15 dark:border-white/10 text-blue-950 dark:text-slate-200"
               >
                 {tech}
               </span>
             ))}
+            {project.technologies.length > 5 && (
+              <span className="px-2 py-1 rounded-md text-[11px] font-mono bg-blue-950/[0.03] dark:bg-white/[0.04] border border-blue-900/10 dark:border-white/10 text-blue-900/60 dark:text-slate-400">
+                +{project.technologies.length - 5}
+              </span>
+            )}
           </div>
         </div>
-      </div>
 
-      {/* Action Footer */}
-      <div className="px-5 sm:px-6 pb-5 pt-3 flex items-center gap-2 border-t border-slate-200/60 dark:border-white/5">
-        <Link
-          href={`/work/${project.slug}`}
-          className="flex-1 py-2 px-3 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black text-xs font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90 shadow-sm"
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Studi Kasus</span>
-        </Link>
+        {/* Bottom Footer: Highlight Badge + CASE STUDY link */}
+        <div className="pt-4 border-t border-blue-900/10 dark:border-white/10 flex items-center justify-between gap-3">
+          <span className="text-[11px] sm:text-xs font-mono text-blue-900/65 dark:text-slate-400 truncate">
+            {getHighlightBadge()}
+          </span>
 
-        {project.projectUrl && project.projectUrl !== "#" && (
-          <a
-            href={project.projectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-2 px-3 rounded-full text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border border-slate-200 dark:border-white/10 text-xs font-medium flex items-center gap-1 transition-colors hover:bg-slate-50 dark:hover:bg-white/5"
-            aria-label={`Buka demo ${project.title}`}
+          <Link
+            href={`/work/${project.slug}`}
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-wider uppercase text-blue-950 dark:text-white hover:text-blue-700 dark:hover:text-indigo-300 transition-colors shrink-0 group/link"
           >
-            <span>Live</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        )}
+            <span>{lang === "en" ? "CASE STUDY" : "CASE STUDY"}</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </div>
   );

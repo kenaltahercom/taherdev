@@ -81,11 +81,9 @@ export default function ExperienceSection() {
         {/* Section Header */}
         <ScrollReveal direction="up" delay={40}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-20">
-            <div>
+            <div className="min-w-0 flex-1">
               <SectionHeading
                 sentence={`${t("trainings.title")} ${t("trainings.titleOutline")}`}
-                blurAmount={3}
-                pauseBetweenAnimations={2}
               />
             </div>
 

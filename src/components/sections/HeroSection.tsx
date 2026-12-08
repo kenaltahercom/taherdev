@@ -2,68 +2,48 @@
 
 import React from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import HeroMusicPlayer from "@/components/ui/HeroMusicPlayer";
 import { useLanguageTheme } from "@/context/LanguageThemeContext";
 
-const GlowCursor = dynamic(() => import("@/components/ui/GlowCursor"), {
-  ssr: false,
-});
-
 export default function HeroSection() {
-  const { theme } = useLanguageTheme();
-  const isDark = theme === "dark";
+  const { theme, mounted } = useLanguageTheme();
+  const isDark = !mounted || theme === "dark";
 
   const marqueeNames = [
     "TAHER DAENG MATORA",
-    "KENALTAHER",
     "TAHER DAENG MATORA",
-    "KENALTAHER",
+    "TAHER DAENG MATORA",
+    "TAHER DAENG MATORA",
   ];
 
   return (
     <section
       aria-label="Hero Taher Daeng Matora"
-      className="relative isolate min-h-screen w-full flex flex-col justify-end overflow-hidden transition-colors duration-300"
-      style={{ backgroundColor: "var(--background)" }}
+      className="relative isolate min-h-screen w-full flex flex-col justify-end overflow-hidden bg-transparent transition-colors duration-300"
     >
-      {/* Layer 0: GlowCursor WebGL2 Fluid Light Trail Background */}
+      {/* Subtle atmospheric glow behind portrait */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
-        aria-hidden="true"
-      >
-        <GlowCursor
-          key={theme}
-          color={isDark ? "#ffffff" : "#6366f1"}
-          secondaryColor={isDark ? "#a5b4fc" : "#4338ca"}
-          intensity={isDark ? 1.35 : 1.15}
-          trailWidth={3.2}
-          linger={1.5}
-          glow={1.25}
-          hotspot={0.75}
-          followSpeed={0.65}
-          clickBurst={true}
-          quality="high"
-          theme={isDark ? "dark" : "light"}
-        />
-      </div>
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] sm:w-[920px] h-[380px] sm:h-[520px] rounded-full blur-[160px] pointer-events-none -z-20 transition-colors duration-500"
+        style={{
+          backgroundColor: isDark
+            ? "rgba(255, 255, 255, 0.04)"
+            : "rgba(29, 78, 216, 0.10)",
+        }}
+      />
 
-      {/* Ambient background depth */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[400px] sm:h-[550px] bg-indigo-600/10 dark:bg-indigo-600/15 rounded-full blur-[160px] pointer-events-none -z-20" />
-
-      {/* Richard Miculob Style: Concentric Acoustic / Radar Rings Centered Behind Head */}
+      {/* Concentric Acoustic / Radar Rings Centered Behind Head */}
       <div
         className="absolute top-[38%] sm:top-[35%] md:top-[32%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] pointer-events-none -z-10 flex items-center justify-center select-none"
         aria-hidden="true"
       >
-        <div className="absolute w-[220px] h-[220px] rounded-full border border-slate-300/40 dark:border-white/[0.08]" />
-        <div className="absolute w-[380px] h-[380px] rounded-full border border-slate-300/30 dark:border-white/[0.06]" />
-        <div className="absolute w-[540px] h-[540px] rounded-full border border-slate-300/20 dark:border-white/[0.04]" />
-        <div className="absolute w-[700px] h-[700px] rounded-full border border-slate-300/15 dark:border-white/[0.025]" />
-        <div className="absolute w-[860px] h-[860px] rounded-full border border-slate-300/10 dark:border-white/[0.015]" />
+        <div className="absolute w-[220px] h-[220px] rounded-full border border-blue-900/15 dark:border-white/[0.08]" />
+        <div className="absolute w-[380px] h-[380px] rounded-full border border-blue-900/10 dark:border-white/[0.06]" />
+        <div className="absolute w-[540px] h-[540px] rounded-full border border-blue-900/[0.08] dark:border-white/[0.04]" />
+        <div className="absolute w-[700px] h-[700px] rounded-full border border-blue-900/[0.05] dark:border-white/[0.025]" />
+        <div className="absolute w-[860px] h-[860px] rounded-full border border-blue-900/[0.03] dark:border-white/[0.015]" />
       </div>
 
-      {/* Layer 1: Giant Solid Typography Behind Portrait (Official Varien Font, Solid White) */}
+      {/* Layer 1: Giant Solid Typography Behind Portrait (Official Varien Font) */}
       <div
         className="absolute top-[32%] sm:top-[28%] md:top-[24%] left-0 right-0 w-full overflow-hidden select-none pointer-events-none z-10"
         aria-hidden="true"
@@ -77,8 +57,10 @@ export default function HeroSection() {
                   fontFamily: "'Varien', sans-serif",
                   fontWeight: 900,
                   letterSpacing: "0.01em",
-                  color: isDark ? "#ffffff" : "#0f172a",
-                  textShadow: isDark ? "0 4px 40px rgba(0,0,0,0.5)" : "none",
+                  color: isDark ? "#ffffff" : "#0b1f4b",
+                  textShadow: isDark
+                    ? "0 4px 40px rgba(0,0,0,0.55)"
+                    : "0 6px 32px rgba(11, 31, 75, 0.10)",
                 }}
               >
                 {name}
@@ -110,11 +92,11 @@ export default function HeroSection() {
 
       {/* Layer 4: Vertical "SCROLL DOWN" Indicator on Far Right Edge */}
       <div
-        className="hidden xl:flex flex-col items-center gap-3 absolute right-5 sm:right-6 bottom-10 z-20 pointer-events-none select-none opacity-60 hover:opacity-100 transition-opacity"
+        className="hidden xl:flex flex-col items-center gap-3 absolute right-5 sm:right-6 bottom-10 z-20 pointer-events-none select-none opacity-65 hover:opacity-100 transition-opacity"
         aria-hidden="true"
       >
-        <div className="w-[1px] h-12 bg-slate-400 dark:bg-white/30" />
-        <span className="text-[9px] tracking-[0.3em] uppercase font-mono text-slate-500 dark:text-slate-400 [writing-mode:vertical-lr]">
+        <div className="w-[1px] h-12 bg-blue-900/40 dark:bg-white/30" />
+        <span className="text-[9px] tracking-[0.3em] uppercase font-mono text-blue-950/75 dark:text-slate-400 [writing-mode:vertical-lr]">
           SCROLL DOWN
         </span>
       </div>

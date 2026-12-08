@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from "react";
 
 export type Language = "id" | "en";
 export type Theme = "dark" | "light";
@@ -9,6 +9,7 @@ interface LanguageThemeContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   theme: Theme;
+  mounted: boolean;
   toggleTheme: () => void;
   t: (key: string) => string;
 }
@@ -75,7 +76,7 @@ const translations: Record<Language, Record<string, string>> = {
     "about.tag": "ABOUT ME",
     "about.headline": "Problem Solver. Digital Generalist.",
     "about.projectsLabel": "PROJECTS",
-    "about.projectsVal": "4 Proyek Selesai",
+    "about.projectsVal": "7 Proyek Selesai",
     "about.eduLabel": "EDUCATION",
     "about.eduVal": "Sistem Informasi, Universitas STEKOM",
     "about.focusLabel": "FOCUS",
@@ -108,11 +109,11 @@ const translations: Record<Language, Record<string, string>> = {
     "trainings.desc": "Jejak riwayat pendidikan formal dari jenjang menengah pertama, menengah kejuruan, hingga perguruan tinggi di bidang Sistem Informasi.",
     "trainings.skillCategoriesLabel": "Area Keahlian & Teknologi:",
 
-    // Awards
-    "awards.tag": "AWARDS & SERTIFIKASI",
-    "awards.title": "Bukti Mutu &",
-    "awards.titleOutline": "Dokumentasi",
-    "awards.desc": "Dokumentasi sertifikasi kompetensi rekayasa perangkat lunak dan apresiasi kontribusi nyata.",
+    // Awards / Journey
+    "awards.tag": "PERJALANAN & DOKUMENTASI",
+    "awards.title": "Perjalanan",
+    "awards.titleOutline": "Saya",
+    "awards.desc": "Dokumentasi perjalanan, sertifikasi kompetensi, dan apresiasi kontribusi nyata.",
     "awards.zoomHint": "Klik untuk perbesar dokumen",
     "awards.viewPhoto": "Buka Foto",
 
@@ -254,7 +255,7 @@ const translations: Record<Language, Record<string, string>> = {
     "about.tag": "ABOUT ME",
     "about.headline": "Problem Solver. Digital Generalist.",
     "about.projectsLabel": "PROJECTS",
-    "about.projectsVal": "4 Projects Completed",
+    "about.projectsVal": "7 Projects Completed",
     "about.eduLabel": "EDUCATION",
     "about.eduVal": "Information Systems, STEKOM University",
     "about.focusLabel": "FOCUS",
@@ -287,11 +288,11 @@ const translations: Record<Language, Record<string, string>> = {
     "trainings.desc": "Formal academic journey from junior high school, vocational high school, to higher education in Information Systems.",
     "trainings.skillCategoriesLabel": "Skill Areas & Tech Stack:",
 
-    // Awards
-    "awards.tag": "AWARDS & CERTIFICATES",
-    "awards.title": "Verified Quality &",
-    "awards.titleOutline": "Documentation",
-    "awards.desc": "Official software engineering certifications and recognition for digital contributions.",
+    // Awards / Journey
+    "awards.tag": "JOURNEY & DOCUMENTATION",
+    "awards.title": "My",
+    "awards.titleOutline": "Journey",
+    "awards.desc": "Documentation of my journey, software engineering certifications, and digital contributions.",
     "awards.zoomHint": "Click to enlarge document",
     "awards.viewPhoto": "View Photo",
 
@@ -376,24 +377,36 @@ const translations: Record<Language, Record<string, string>> = {
 
 const LanguageThemeContext = createContext<LanguageThemeContextType | undefined>(undefined);
 
-export function LanguageThemeProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("kenaltaher_lang") as Language | null;
-      if (savedLang === "id" || savedLang === "en") return savedLang;
-    }
-    return "id";
-  });
+const subscribeNoop = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const savedTheme = localStorage.getItem("kenaltaher_theme") as Theme | null;
-      if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
-    }
-    return "dark";
-  });
+export function LanguageThemeProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLang] = useState<Language>("id");
+  const [theme, setTheme] = useState<Theme>("dark");
+  const mounted = useSyncExternalStore(subscribeNoop, getClientMounted, getServerMounted);
 
   useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        const savedLang = localStorage.getItem("kenaltaher_lang") as Language | null;
+        if (savedLang === "id" || savedLang === "en") {
+          setLang(savedLang);
+        }
+        const savedTheme = localStorage.getItem("kenaltaher_theme") as Theme | null;
+        if (savedTheme === "light" || savedTheme === "dark") {
+          setTheme(savedTheme);
+        } else if (document.documentElement.classList.contains("light")) {
+          setTheme("light");
+        }
+      } catch {
+        // ignore storage errors
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
     const root = document.documentElement;
     if (theme === "light") {
       root.classList.remove("dark");
@@ -402,7 +415,7 @@ export function LanguageThemeProvider({ children }: { children: React.ReactNode 
       root.classList.remove("light");
       root.classList.add("dark");
     }
-  }, [theme]);
+  }, [theme, mounted]);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -426,7 +439,7 @@ export function LanguageThemeProvider({ children }: { children: React.ReactNode 
   };
 
   return (
-    <LanguageThemeContext.Provider value={{ lang, setLang: handleSetLang, theme, toggleTheme, t }}>
+    <LanguageThemeContext.Provider value={{ lang, setLang: handleSetLang, theme, mounted, toggleTheme, t }}>
       {children}
     </LanguageThemeContext.Provider>
   );

@@ -3,11 +3,12 @@
  * Seluruh komponen, tombol CTA, section kontak, dan footer menggunakan konfigurasi ini.
  */
 export const contactConfig = {
-  whatsappNumber: "6281257591101",
-  whatsappDisplay: "0812-5759-1101",
-  whatsappUrl: "https://wa.me/6281257591101",
+  whatsappNumber: "6285167410202",
+  whatsappDisplay: "0851-6741-0202",
+  whatsappUrl: "https://wa.me/6285167410202",
   githubUrl: "https://github.com/kenaltahercom",
-  instagramUrl: "https://www.instagram.com/kenaltaher?psln=MXNkdGE2eHFkcmU1eA==",
+  instagramUrl: "https://www.instagram.com/taherdev?fqnt=czQ4cGN4Z2EydmNu",
+  tiktokUrl: "https://www.tiktok.com/@kenaltaher?_r=1&_t=ZS-9BVsQ6hGmMH",
   email: "taherdaeng386@gmail.com",
   emailUrl: "mailto:taherdaeng386@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/kenaltaher-b074a5445?utm_source=share_via&utm_content=profile&utm_medium=member_android",

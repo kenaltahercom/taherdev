@@ -135,7 +135,7 @@ export default function ContactSection() {
   const constructMessage = () => {
     if (lang === "en") {
       return (
-        `*PROJECT PLAN — KENALTAHER*\n` +
+        `*PROJECT PLAN — TAHERDEVS*\n` +
         `--------------------------------------\n` +
         `*Client Name:* ${clientName.trim()}\n` +
         (clientPhone.trim() ? `*WhatsApp Number:* ${clientPhone.trim()}\n` : "") +
@@ -149,12 +149,12 @@ export default function ContactSection() {
         `*4. Target Timeline:* ${activeTimeline}\n` +
         (extraNotes.trim() ? `*Additional Notes:* ${extraNotes.trim()}\n` : "") +
         `--------------------------------------\n` +
-        `Hello Taher (Kenaltaher), I would like to discuss the project plan above. Thank you!`
+        `Hello Taher (TaherDevs), I would like to discuss the project plan above. Thank you!`
       );
     }
 
     return (
-      `*RENCANA PROYEK — KENALTAHER*\n` +
+      `*RENCANA PROYEK — TAHERDEVS*\n` +
       `--------------------------------------\n` +
       `*Nama Klien:* ${clientName.trim()}\n` +
       (clientPhone.trim() ? `*No. WhatsApp Klien:* ${clientPhone.trim()}\n` : "") +
@@ -168,7 +168,7 @@ export default function ContactSection() {
       `*4. Target Waktu:* ${activeTimeline}\n` +
       (extraNotes.trim() ? `*Catatan Tambahan:* ${extraNotes.trim()}\n` : "") +
       `--------------------------------------\n` +
-      `Halo Taher (Kenaltaher), saya ingin mendiskusikan rencana proyek di atas. Terima kasih!`
+      `Halo Taher (TaherDevs), saya ingin mendiskusikan rencana proyek di atas. Terima kasih!`
     );
   };
 
@@ -208,7 +208,7 @@ export default function ContactSection() {
       case "LinkedIn":
         return <LinkedinIcon className="w-4 h-4 text-sky-500" />;
       case "Instagram":
-        return <InstagramIcon className="w-4 h-4 text-pink-500" />;
+        return <InstagramIcon className="w-4 h-4 text-slate-800 dark:text-slate-200" />;
       case "WhatsApp":
         return <WhatsAppIcon className="w-4 h-4 text-emerald-500" />;
       default:
@@ -229,7 +229,10 @@ export default function ContactSection() {
             {/* Left Column: Big Bold Statement & Resume Button */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase leading-[0.88] text-slate-900 dark:text-white font-sans">
+                <h2
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-normal uppercase leading-[0.95] text-blue-950 dark:text-white"
+                  style={{ fontFamily: "'Varien', sans-serif" }}
+                >
                   LET&apos;S<br />
                   WORK<br />
                   TOGETHER
@@ -255,6 +258,7 @@ export default function ContactSection() {
                       ? siteConfig.resumePath
                       : `https://wa.me/${contactConfig.whatsappNumber}?text=${encodeURIComponent("Halo Taher, saya ingin meminta berkas CV / Resume terbaru Anda.")}`
                   }
+                  download={siteConfig.resumeAvailable ? "Taher_Daeng_Matora_CV.pdf" : undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:scale-[1.02] shadow-xl active:scale-[0.98]"
@@ -277,14 +281,14 @@ export default function ContactSection() {
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0">
-                      <InstagramIcon className="w-5 h-5 text-pink-500" />
+                      <InstagramIcon className="w-5 h-5 text-slate-800 dark:text-slate-200" />
                     </div>
                     <div className="min-w-0">
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-slate-500 block mb-0.5">
                         INSTAGRAM
                       </span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate block group-hover:underline">
-                        @kenaltaher
+                        @taherdev
                       </span>
                     </div>
                   </div>

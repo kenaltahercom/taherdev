@@ -15,7 +15,7 @@ const DEFAULT_ITEMS = [
   },
   {
     label: 'Wa',
-    href: 'https://wa.me/6281257591101',
+    href: 'https://wa.me/6285167410202',
     target: '_blank',
     ariaLabel: 'WhatsApp',
     rotation: 6,
@@ -23,7 +23,7 @@ const DEFAULT_ITEMS = [
   },
   {
     label: 'Ig',
-    href: 'https://www.instagram.com/kenaltaher',
+    href: 'https://www.instagram.com/taherdev?fqnt=czQ4cGN4Z2EydmNu',
     target: '_blank',
     ariaLabel: 'Instagram',
     rotation: -5,

@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk, Unbounded, Geist } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/siteConfig";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.ownerName }],
   creator: siteConfig.ownerName,
   keywords: [
-    "Kenaltaher",
+    "TaherDevs",
     "Taher Daeng Matora",
     "Web Developer Indonesia",
     "Frontend Developer",
@@ -84,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${unbounded.variable} h-full antialiased dark`}
+      className={cn("h-full", "antialiased", "dark", inter.variable, jetbrainsMono.variable, spaceGrotesk.variable, unbounded.variable, "font-sans", geist.variable)}
       suppressHydrationWarning
     >
       <head>

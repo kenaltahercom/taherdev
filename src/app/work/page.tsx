@@ -7,8 +7,10 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectFilter from "@/components/projects/ProjectFilter";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
+import AfterHeroBackground from "@/components/backgrounds/AfterHeroBackground";
 import { LanguageThemeProvider } from "@/context/LanguageThemeContext";
 import { ArrowLeft, Layers, FolderX } from "lucide-react";
+import RotatingText from "@/components/ui/RotatingText";
 
 export default function WorkArchivePage() {
   const [selectedCategory, setSelectedCategory] = useState("Semua");
@@ -28,12 +30,13 @@ export default function WorkArchivePage() {
   return (
     <LanguageThemeProvider>
       <div
-        className="min-h-screen flex flex-col transition-colors duration-300"
+        className="relative min-h-screen flex flex-col transition-colors duration-300"
         style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }}
       >
+        <AfterHeroBackground />
         <Navbar />
 
-        <main className="flex-1 pt-32 sm:pt-40 pb-24">
+        <main className="relative z-10 flex-1 pt-32 sm:pt-40 pb-24">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             {/* Breadcrumb / Back Navigation */}
             <div className="mb-8">
@@ -53,8 +56,19 @@ export default function WorkArchivePage() {
                 <span>ARSIP PROYEK LENGKAP</span>
               </div>
 
-              <h1 className="section-headline-gallery mb-4">
-                Semua Karya &amp; Eksplorasi
+              <h1 className="section-headline-gallery mb-4 flex justify-center">
+                <RotatingText
+                  texts={["Semua Karya & Eksplorasi", "Arsip Proyek TaherDevs"]}
+                  effect="flip"
+                  direction="up"
+                  highlight={false}
+                  staggerFrom="first"
+                  staggerDuration={0.03}
+                  rotationInterval={2600}
+                  pauseOnHover={true}
+                  mainClassName="font-black tracking-tight text-blue-950 dark:text-white justify-center"
+                  splitLevelClassName="overflow-hidden pb-1"
+                />
               </h1>
 
               <p className="max-w-xl section-desc-gallery">
@@ -69,9 +83,9 @@ export default function WorkArchivePage() {
               onSelectCategory={setSelectedCategory}
             />
 
-            {/* Project Grid */}
+            {/* Project Grid (Landscape Cards) */}
             {filteredProjects.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 gap-6 sm:gap-8">
                 {filteredProjects.map((project) => (
                   <ProjectCard key={project.slug} project={project} />
                 ))}

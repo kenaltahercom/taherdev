@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
-import React, { useRef, useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 interface InteractiveWordmarkProps {
-  text?: string;
   theme?: "dark" | "light";
   className?: string;
   onKClick?: () => void;
@@ -11,284 +12,113 @@ interface InteractiveWordmarkProps {
 }
 
 export default function InteractiveWordmark({
-  text = "Kenaltaher",
   theme = "dark",
   className = "",
   onKClick,
   isKActive = false,
 }: InteractiveWordmarkProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [coords, setCoords] = useState<{ x: number; y: number }>({ x: 700, y: 120 });
+  const [isLogoHovered, setIsLogoHovered] = useState(false);
+  const isDark = theme === "dark";
 
-  // Physics-based lerp tracking for liquid-smooth glint glide
-  const mouseTarget = useRef<{ x: number; y: number }>({ x: 700, y: 120 });
-  const currentPos = useRef<{ x: number; y: number }>({ x: 700, y: 120 });
-  const animFrameId = useRef<number | null>(null);
-
-  const isLight = theme === "light";
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    // Normalize coordinates into the SVG viewBox (1400 x 240)
-    const normX = ((e.clientX - rect.left) / rect.width) * 1400;
-    const normY = ((e.clientY - rect.top) / rect.height) * 240;
-    mouseTarget.current = { x: normX, y: normY };
-  }, []);
-
-  const handleTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
-    const el = containerRef.current;
-    if (!el || !e.touches[0]) return;
-    const rect = el.getBoundingClientRect();
-    const touch = e.touches[0];
-    const normX = ((touch.clientX - rect.left) / rect.width) * 1400;
-    const normY = ((touch.clientY - rect.top) / rect.height) * 240;
-    mouseTarget.current = { x: normX, y: normY };
-    setIsHovered(true);
-  }, []);
-
-  const handleTouchEnd = useCallback(() => {
-    setIsHovered(false);
-    mouseTarget.current = { x: 700, y: 120 };
-  }, []);
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
+  const handleLogoClick = () => {
+    if (onKClick) onKClick();
   };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    // Smoothly return toward center when mouse leaves
-    mouseTarget.current = { x: 700, y: 120 };
-  };
-
-  // Smooth lerp loop with requestAnimationFrame
-  useEffect(() => {
-    let active = true;
-
-    const tick = () => {
-      if (!active) return;
-      const target = mouseTarget.current;
-      const current = currentPos.current;
-
-      const factor = 0.14; // smooth ease factor
-      current.x += (target.x - current.x) * factor;
-      current.y += (target.y - current.y) * factor;
-
-      setCoords({ x: current.x, y: current.y });
-      animFrameId.current = requestAnimationFrame(tick);
-    };
-
-    animFrameId.current = requestAnimationFrame(tick);
-
-    return () => {
-      active = false;
-      if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
-    };
-  }, []);
 
   return (
     <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onTouchStart={handleTouchMove}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={`relative w-full overflow-hidden select-none cursor-pointer flex items-center justify-center ${className}`}
-      aria-label={text}
+      className={`relative w-full overflow-hidden select-none py-6 sm:py-10 flex items-center justify-center ${className}`}
+      aria-label="TaherDevs"
     >
-      <svg
-        viewBox="0 0 1400 240"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto max-h-[280px] pointer-events-none transition-all duration-300"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        <defs>
-          {/* Spotlight Stroke Radial Gradient tracking cursor */}
-          <radialGradient
-            id="spotlight-stroke"
-            cx={coords.x}
-            cy={coords.y}
-            r="320"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop
-              offset="0%"
-              stopColor={isLight ? "#09090b" : "#ffffff"}
-              stopOpacity={isHovered ? 1 : 0.45}
-            />
-            <stop
-              offset="25%"
-              stopColor={isLight ? "#18181b" : "#f4f4f5"}
-              stopOpacity={isHovered ? 0.9 : 0.3}
-            />
-            <stop
-              offset="50%"
-              stopColor={isLight ? "#52525b" : "#a1a1aa"}
-              stopOpacity={isHovered ? 0.45 : 0.15}
-            />
-            <stop
-              offset="80%"
-              stopColor={isLight ? "#71717a" : "#3f3f46"}
-              stopOpacity={isHovered ? 0.15 : 0.05}
-            />
-            <stop
-              offset="100%"
-              stopColor={isLight ? "#a1a1aa" : "#18181b"}
-              stopOpacity="0"
-            />
-          </radialGradient>
-
-          {/* Spotlight Subtle Inner Fill Gradient */}
-          <radialGradient
-            id="spotlight-fill"
-            cx={coords.x}
-            cy={coords.y}
-            r="360"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop
-              offset="0%"
-              stopColor={isLight ? "#18181b" : "#ffffff"}
-              stopOpacity={isHovered ? (isLight ? 0.09 : 0.16) : 0.03}
-            />
-            <stop
-              offset="45%"
-              stopColor={isLight ? "#27272a" : "#ffffff"}
-              stopOpacity={isHovered ? (isLight ? 0.04 : 0.06) : 0.01}
-            />
-            <stop
-              offset="100%"
-              stopColor={isLight ? "#3f3f46" : "#ffffff"}
-              stopOpacity="0"
-            />
-          </radialGradient>
-
-          {/* Base Metallic Gradient for ambient letters */}
-          <linearGradient id="base-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop
-              offset="0%"
-              stopColor={isLight ? "rgba(0,0,0,0.18)" : "rgba(255,255,255,0.22)"}
-            />
-            <stop
-              offset="40%"
-              stopColor={isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.07)"}
-            />
-            <stop
-              offset="100%"
-              stopColor={isLight ? "rgba(0,0,0,0.02)" : "rgba(255,255,255,0.02)"}
-            />
-          </linearGradient>
-
-          {/* Bloom Filter for high-intensity glint */}
-          <filter id="bloom-glint" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4.5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-
-        {/* Layer 1: Ambient Base Outline (always visible, subtle metallic) */}
-        <text
-          x="50%"
-          y="76%"
-          textAnchor="middle"
-          className="font-black select-none tracking-tight"
+      <div className="flex items-center justify-center flex-nowrap whitespace-nowrap text-[clamp(3.8rem,13vw,13.5rem)] font-black leading-none tracking-tight">
+        {/* First Half: "Taher" */}
+        <span
+          className="transition-colors duration-300 select-none"
           style={{
-            fontSize: "185px",
             fontFamily: "'Varien', sans-serif",
-            fill: "url(#base-bevel)",
-            stroke: isLight ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.12)",
-            strokeWidth: 2,
+            fontWeight: 900,
             letterSpacing: "0.01em",
+            color: isDark ? "#ffffff" : "#0f172a",
+            textShadow: isDark
+              ? "0 4px 40px rgba(0,0,0,0.7)"
+              : "0 2px 20px rgba(0,0,0,0.06)",
           }}
         >
-          {text}
-        </text>
+          Taher
+        </span>
 
-        {/* Layer 2: Interactive Subtle Spotlight Fill */}
-        <text
-          x="50%"
-          y="76%"
-          textAnchor="middle"
-          className="font-black select-none tracking-tight transition-opacity duration-300"
+        {/* Animated "D" Monogram Logo Mark (Clean, no shadow/glow) */}
+        <motion.div
+          role="button"
+          tabIndex={0}
+          aria-label="Logo TaherDevs — Klik untuk menu sosial"
+          onClick={handleLogoClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleLogoClick();
+            }
+          }}
+          onHoverStart={() => setIsLogoHovered(true)}
+          onHoverEnd={() => setIsLogoHovered(false)}
+          whileHover={{
+            scale: 1.22,
+            rotate: 6,
+            y: -6,
+          }}
+          whileTap={{ scale: 0.94 }}
+          transition={{
+            type: "spring",
+            stiffness: 400,
+            damping: 15,
+            mass: 0.5,
+          }}
+          className="relative inline-flex items-center justify-center mx-[0.08em] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-2xl will-change-transform"
           style={{
-            fontSize: "185px",
-            fontFamily: "'Varien', sans-serif",
-            fill: "url(#spotlight-fill)",
-            letterSpacing: "0.01em",
+            height: "0.78em",
+            width: "1.7em",
           }}
         >
-          {text}
-        </text>
+          {/* Light Mode Logo (Dark Navy with Orange Dot) */}
+          <div className="relative w-full h-full dark:hidden flex items-center justify-center">
+            <Image
+              src="/images/logo-td-dark.png"
+              alt="D — TaherDevs Logo"
+              fill
+              sizes="(max-width: 768px) 160px, 320px"
+              className="object-contain"
+              priority
+            />
+          </div>
 
-        {/* Layer 3: Interactive Spotlight Stroke Glint (following cursor) */}
-        <text
-          x="50%"
-          y="76%"
-          textAnchor="middle"
-          className="font-black select-none tracking-tight transition-all duration-150"
+          {/* Dark Mode Logo (Clean White with Orange Dot) */}
+          <div className="relative w-full h-full hidden dark:flex items-center justify-center">
+            <Image
+              src="/images/logo-td-white.png"
+              alt="D — TaherDevs Logo"
+              fill
+              sizes="(max-width: 768px) 160px, 320px"
+              className="object-contain"
+              priority
+            />
+          </div>
+        </motion.div>
+
+        {/* Second Half: "evs" */}
+        <span
+          className="transition-colors duration-300 select-none"
           style={{
-            fontSize: "185px",
             fontFamily: "'Varien', sans-serif",
-            fill: "none",
-            stroke: "url(#spotlight-stroke)",
-            strokeWidth: isHovered ? 4.2 : 2.6,
+            fontWeight: 900,
             letterSpacing: "0.01em",
-            filter: isHovered ? "url(#bloom-glint)" : "none",
+            color: isDark ? "#ffffff" : "#0f172a",
+            textShadow: isDark
+              ? "0 4px 40px rgba(0,0,0,0.7)"
+              : "0 2px 20px rgba(0,0,0,0.06)",
           }}
         >
-          {text}
-        </text>
-
-        {/* Layer 4: Sharp Crisp Inner Highlight */}
-        <text
-          x="50%"
-          y="76%"
-          textAnchor="middle"
-          className="font-black select-none tracking-tight transition-opacity duration-200"
-          style={{
-            fontSize: "185px",
-            fontFamily: "'Varien', sans-serif",
-            fill: "none",
-            stroke: isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.08)",
-            strokeWidth: 1,
-            letterSpacing: "0.01em",
-          }}
-        >
-          {text}
-        </text>
-
-        {/* Clickable Hitbox specifically for the letter 'K' (completely invisible, no borders) */}
-        {onKClick && (
-          <rect
-            x="130"
-            y="25"
-            width="160"
-            height="190"
-            rx="12"
-            fill="transparent"
-            stroke="none"
-            className="cursor-pointer outline-none focus:outline-none"
-            style={{ pointerEvents: "auto", outline: "none" }}
-            onClick={(e) => {
-              e.stopPropagation();
-              onKClick();
-            }}
-            onTouchEnd={(e) => {
-              e.stopPropagation();
-              onKClick();
-            }}
-            aria-label="Klik huruf K untuk membuka menu bubble"
-            role="button"
-            tabIndex={0}
-          />
-        )}
-      </svg>
+          evs
+        </span>
+      </div>
     </div>
   );
 }

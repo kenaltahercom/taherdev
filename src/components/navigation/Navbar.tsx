@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -13,7 +13,7 @@ import StarBorder from "@/components/ui/StarBorder";
 import BellToggle from "@/components/ui/BellToggle";
 
 export default function Navbar() {
-  const { lang, setLang, theme, toggleTheme, t } = useLanguageTheme();
+  const { lang, setLang, theme, mounted, toggleTheme, t } = useLanguageTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNavIndex, setActiveNavIndex] = useState(0);
@@ -85,50 +85,50 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 sm:pt-5 transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 sm:pt-6 transition-all duration-300">
       <nav
         aria-label="Navigasi Utama"
-        className={`w-full max-w-6xl rounded-2xl transition-all duration-300 px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between ${
+        className={`w-full max-w-7xl rounded-2xl sm:rounded-3xl transition-all duration-300 px-6 sm:px-10 py-4 sm:py-5 min-h-[74px] sm:min-h-[84px] flex items-center justify-between ${
           scrolled
             ? "glass-panel shadow-2xl shadow-black/10 dark:shadow-black/70 border border-slate-300/80 dark:border-white/10"
             : "glass-panel shadow-lg shadow-black/5 dark:shadow-black/40 border border-slate-300/60 dark:border-white/10"
         }`}
       >
-        {/* Brand / Logo di Sebelah Kiri */}
+        {/* Brand / Logo di Sebelah Kiri (Perbesar Ukuran) */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 sm:gap-3 text-foreground group focus-visible:outline-2 focus-visible:outline-indigo-500 rounded-lg"
-          aria-label="Kembali ke Beranda Kenaltaher"
+          className="flex items-center gap-3 sm:gap-3.5 text-foreground group focus-visible:outline-2 focus-visible:outline-indigo-500 rounded-xl"
+          aria-label="Kembali ke Beranda TaherDevs"
         >
-          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl p-1.5 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-slate-200/60 dark:bg-white/[0.08] border border-slate-300/80 dark:border-white/15 shadow-sm">
+          <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-2xl p-2 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-slate-200/60 dark:bg-white/[0.08] border border-slate-300/80 dark:border-white/15 shadow-sm">
             {/* Dark logo for Light Mode */}
             <Image
-              src="/images/logo-k-dark.png"
-              alt="Kenaltaher Logo"
-              width={36}
-              height={36}
+              src="/images/logo-td-dark.png"
+              alt="TaherDevs Logo"
+              width={44}
+              height={44}
               className="object-contain w-full h-full dark:hidden"
               priority
             />
             {/* White logo for Dark Mode */}
             <Image
-              src="/images/logo-k-white.png"
-              alt="Kenaltaher Logo"
-              width={36}
-              height={36}
+              src="/images/logo-td-white.png"
+              alt="TaherDevs Logo"
+              width={44}
+              height={44}
               className="object-contain w-full h-full hidden dark:block"
               priority
             />
           </div>
           <span
-            className="font-black tracking-normal text-xl sm:text-2xl text-slate-900 dark:text-white transition-colors"
+            className="font-black tracking-normal text-2xl sm:text-3xl text-slate-900 dark:text-white transition-colors"
             style={{ fontFamily: "'Varien', sans-serif" }}
           >
-            Kenaltaher
+            TaherDevs
           </span>
         </Link>
 
-        {/* Desktop Links â€” Animated PillNav from React Bits */}
+        {/* Desktop Links — Animated PillNav from React Bits (Enlarged size="md") */}
         <div className="hidden lg:flex items-center">
           <PillNav
             key={lang}
@@ -143,23 +143,29 @@ export default function Navbar() {
             itemStyle="pill"
             hoverEffect="fill"
             indicator="dot"
-            size="sm"
+            size="md"
             surface="none"
             collapse="never"
           />
         </div>
 
         {/* Controls: Theme Toggle + Language (ID | EN) + Hire Me Button */}
-        <div className="hidden sm:flex items-center gap-3.5">
-          {/* Theme Toggle (Dark / Light) */}
+        <div className="hidden sm:flex items-center gap-3.5 sm:gap-4">
+          {/* Simple, Elegant Theme Switcher in Navbar */}
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2.5 rounded-full glass-panel hover:bg-slate-200/60 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border border-slate-300 dark:border-white/10 transition-colors focus:outline-none cursor-pointer"
-            aria-label={`Ganti ke mode ${theme === "dark" ? "terang" : "gelap"}`}
-            title={`Mode: ${theme}`}
+            aria-label={mounted && theme === "light" ? "Ganti ke Dark Mode" : "Ganti ke Light Mode"}
+            title={mounted && theme === "light" ? "Dark Mode" : "Light Mode"}
+            className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-blue-900/15 dark:border-white/15 bg-white/80 dark:bg-white/[0.08] text-blue-950 dark:text-slate-100 hover:bg-blue-50 dark:hover:bg-white/15 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm cursor-pointer"
           >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-800" />}
+            {!mounted ? (
+              <Sun className="w-4 h-4 opacity-70" />
+            ) : theme === "dark" ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-blue-900" />
+            )}
           </button>
 
           {/* Language Toggle with BellToggle from React Bits */}
@@ -169,8 +175,8 @@ export default function Navbar() {
             label="Toggle Language"
             pressed={lang === "en"}
             onChange={(isEn) => setLang(isEn ? "en" : "id")}
-            size="sm"
-            radius={20}
+            size="md"
+            radius={22}
             color={theme === "light" ? "#18181b" : "#f5f5f5"}
             background={theme === "light" ? "rgba(0, 0, 0, 0.05)" : "rgba(255, 255, 255, 0.08)"}
             onColor={theme === "light" ? "#ffffff" : "#18181b"}
@@ -179,7 +185,7 @@ export default function Navbar() {
             waves={true}
           />
 
-          {/* Tombol Hire Me di Ujung Kanan dengan StarBorder */}
+          {/* Tombol Hire Me di Ujung Kanan dengan StarBorder (Enlarged) */}
           <StarBorder
             as={Link}
             href="/#contact"
@@ -193,10 +199,10 @@ export default function Navbar() {
             thickness={1}
             radius={9999}
             glow={0.5}
-            className="!px-4 !py-2 !text-xs sm:!text-sm font-semibold tracking-wide"
+            className="!px-6 !py-2.5 !text-sm sm:!text-base font-bold tracking-wide"
           >
             <span>{t("nav.hireMe")}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 ml-0.5 inline-block" />
+            <ArrowUpRight className="w-4 h-4 ml-0.5 inline-block" />
           </StarBorder>
         </div>
 
@@ -223,10 +229,16 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-1.5 rounded-lg glass-panel text-slate-800 dark:text-slate-300 border border-slate-300 dark:border-white/10"
+            className="p-2 rounded-full glass-panel text-blue-950 dark:text-slate-300 border border-blue-900/15 dark:border-white/10"
             aria-label="Ganti Tema"
           >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-800" />}
+            {!mounted ? (
+              <Sun className="w-4 h-4 opacity-70" />
+            ) : theme === "dark" ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-blue-900" />
+            )}
           </button>
 
           <button
@@ -318,7 +330,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-xl hover:bg-pink-500/10 hover:text-pink-500 transition-colors"
-              aria-label="Instagram Kenaltaher"
+              aria-label="Instagram TaherDevs"
               title="Instagram"
             >
               <InstagramIcon className="w-4 h-4 text-pink-500" />

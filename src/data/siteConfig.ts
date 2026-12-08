@@ -4,13 +4,13 @@ import { contactConfig } from "@/config/contact";
 export { contactConfig };
 
 export const siteConfig: SiteSettings = {
-  brandName: "Kenaltaher",
+  brandName: "TaherDevs",
   ownerName: "Taher Daeng Matora",
   tagline: "Building High-Performance Websites & Bespoke Digital Solutions",
   metaDescription: "Portofolio personal Taher Daeng Matora (Kenaltaher) — Web Developer yang berfokus membangun website modern, berperforma tinggi, dan interaktif.",
   logoAssetPath: "/images/logo-k.png",
-  resumePath: "/resume-taher-daeng-matora.pdf",
-  resumeAvailable: false, // Flag accurately set to false until final verified resume is provided
+  resumePath: "/Taher_Daeng_Matora_CV.pdf",
+  resumeAvailable: true,
 };
 
 export const profileData: Profile = {
@@ -103,7 +103,7 @@ export const contactChannels: ContactChannel[] = [
   {
     channel: "Instagram",
     label: "Instagram",
-    value: "@kenaltaher",
+    value: "@taherdev",
     url: contactConfig.instagramUrl,
     enabled: true,
   },

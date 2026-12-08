@@ -10,48 +10,49 @@ import AchievementsSection from "@/components/sections/AchievementsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import BackToTop from "@/components/ui/BackToTop";
 import AfterHeroBackground from "@/components/backgrounds/AfterHeroBackground";
+import SignatureIntro from "@/components/ui/SignatureIntro";
 import { LanguageThemeProvider } from "@/context/LanguageThemeContext";
 import { projectsData } from "@/data/projects";
 
 export default function HomePage() {
   return (
     <LanguageThemeProvider>
+      {/* Animated Handwriting Signature Opening Sequence */}
+      <SignatureIntro text="Taherdevs" fontSize={48} duration={1.5} />
+
       <div
-        className="min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-600 selection:text-white"
+        className="relative min-h-screen flex flex-col transition-colors duration-300 selection:bg-blue-700 selection:text-white"
         style={{ backgroundColor: "var(--background)", color: "var(--foreground)" }}
       >
+        {/* Unified Atmospheric Cloud Theme Background (Dark & Light Mode) */}
+        <AfterHeroBackground />
+
         {/* Translucent Floating Navbar */}
         <Navbar />
 
-        <main className="flex-1 w-full">
+        <main className="relative z-10 flex-1 w-full">
           {/* Hero Section dengan Foto Asli Transparan Taher dan Marquee di Belakangnya */}
           <HeroSection />
 
-          {/* After-Hero sections with static ambient depth */}
+          {/* All sections below Hero */}
           <div className="relative">
-            {/* Static ambient background layer behind content */}
-            <AfterHeroBackground />
+            {/* Showcase Proyek Unggulan */}
+            <FeaturedSection projects={projectsData} />
 
-            {/* All sections below Hero */}
-            <div className="relative" style={{ zIndex: 1 }}>
-              {/* Showcase Proyek Unggulan with Autoplay 3D Gallery */}
-              <FeaturedSection projects={projectsData} />
+            {/* What I Can Do / Services & Skills */}
+            <ServicesSection />
 
-              {/* What I Can Do / Services & Skills */}
-              <ServicesSection />
+            {/* About Taher Daeng Matora with Authentic Portrait */}
+            <AboutSection />
 
-              {/* About Taher Daeng Matora with Authentic Portrait */}
-              <AboutSection />
+            {/* Experience / Trainings */}
+            <ExperienceSection />
 
-              {/* Experience / Trainings */}
-              <ExperienceSection />
+            {/* Awards & Documentation with Lightbox */}
+            <AchievementsSection />
 
-              {/* Awards & Documentation with Lightbox */}
-              <AchievementsSection />
-
-              {/* Contact & Instant Messaging */}
-              <ContactSection />
-            </div>
+            {/* Contact & Instant Messaging */}
+            <ContactSection />
           </div>
         </main>
 
